@@ -1,0 +1,107 @@
+/* Reset + base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+
+  /* 🌿 Soothing background */
+  background: linear-gradient(135deg, #f4f7fb, #3f653a);
+
+  /* Center content */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: 60px;
+}
+
+/* Main app container (Vite default is #root) */
+#root {
+  width: 100%;
+  max-width: 900px;
+  padding: 24px;
+}
+
+/* Optional: give tree a soft card feel */
+.tree-container {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.app-wrapper {
+  width: 100%;
+}
+
+/* Top navigation bar */
+.nav-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+/* Stylish toggle button */
+.nav-toggle-btn {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #4a90e2, #6bb3ff);
+  color: white;
+
+  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.25);
+  transition: all 0.2s ease;
+}
+
+.nav-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(74, 144, 226, 0.35);
+}
+
+.nav-toggle-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.25);
+}
+
+/* ===== Kanban Layout ===== */
+
+.kanban-board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Each column */
+.kanban-column {
+  min-width: 260px;
+  flex-shrink: 0;
+}
+
+/* Tablet: horizontal scroll */
+@media (max-width: 1024px) {
+  .kanban-board {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+}
+
+/* Mobile: stack vertically */
+@media (max-width: 640px) {
+  .kanban-board {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .kanban-column {
+    width: 100%;
+  }
+}
